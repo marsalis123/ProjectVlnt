@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letter</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at center,#2b0000,#000);
+  font-family: "Georgia", serif;
+  overflow:hidden;
+}
+
+/* LETTER BASE */
+.letter{
+  width:500px;
+  height:320px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:1s;
+  cursor:pointer;
+}
+
+.side{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(255,0,0,.4);
+}
+
+.front{
+  background:#f5e6c8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+}
+
+.back{
+  background:#f1deb3;
+  transform:rotateY(180deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.flipped{
+  transform:rotateY(180deg) scale(3.2);
+}
+
+/* SEAL */
+.seal{
+  /*80px*/
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:radial-gradient(circle,#a00000,#600000);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 15px red;
+  transition:.6s;
+}
+
+.seal img{
+  width:150%;
+  pointer-events:none;
+}
+
+.seal.break{
+  transform:scale(1.4) rotate(20deg);
+  opacity:0;
+}
+
+/* LETTER OPEN */
+.paper{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scaleY(0);
+  transform-origin:top;
+  width:420px;
+  background:#fff8dc;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 0 40px rgba(255,255,255,.4);
+  opacity:0;
+  transition:1.2s;
+}
+
+.paper.open{
+  transform:translate(-50%,-50%) scaleY(1);
+  opacity:1;
+}
+
+/* TEXT */
+.text{
+  font-size:18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  line-height:1.6;
+  color:#300;
+  white-space:pre-line;
+}
+
+/* ROSE IMAGE */
+.rose-img{
+  position:absolute;
+  /*260 px*/
+  width:360px;
+  /*-80px*/
+  left:560px;
+  bottom:400px;
+  transform:rotate(-65deg);
+  filter:drop-shadow(0 15px 18px rgba(0,0,0,.7));
+  pointer-events:none;
+  z-index:2;
+  animation:roseFloat 5s ease-in-out infinite;
+}
+
+@keyframes roseFloat{
+  0%,100%{transform:rotate(-25deg) translateY(0);} 
+  50%{transform:rotate(-25deg) translateY(-10px);} 
+}
+
+.hint{
+  position:absolute;
+  bottom:20px;
+  color:#fff;
+  opacity:.6;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- =========================
+EDIT THESE TEXTS
+========================= -->
+
+<div class="letter" id="letter">
+  <div class="side front">
+    <b>From:</b> Valxina Lumin 💌<br>
+    <b>To:</b> Melinoe <br><br>
+    Click to turn
+  </div>
+
+  <div class="side back">
+    <div class="seal" id="seal">
+      <!-- REPLACE rose.png with your own seal image -->
+      <img src="rose2.png">
+    </div>
+  </div>
+</div>
+
+<div class="paper" id="paper">
+  <div class="text">
+Moja najmilšia,
+
+Už sa poznáme hodnú dobu a obe sme si niečím prešli. Ale to najdôležitejšie bolo naše stretnutie.
+Od toho momentu na teba myslím každý deň a dúfam že si na svojich cestách v bezpečí. Viem že sú pri tebe ostatní a
+možno keď si to ty nemyslíš, ja viem že by ťa zachránili.
+
+Tento dopis je venovaný iba tebe a tebe výhradne. Je to moje vyznanie lásky tebe. To ako moc ťa milujem už sama dobre vieš.
+Ale chcela som ti poslať aspoň takýto malý dar, pre tento sviatok zamilovaných. Sú momenty ktoré si ruža pamätá kvôli svojim tŕňom,
+a potom sú momenty ktoré si ruža pamätá vďaka tichému bitiu dvoch sŕdc ktoré práve spojila dokopy.
+
+Čas je záhadná vec ktorá odhaľuje pravdu ktorú sme niekedy prehliadli. A pravda ktorú teraz vidím je jednoduchá no silnejšia
+než akákoľvek prísaha pre bohov. Vážim si to čím sme vznikli spolu. Pretože bez teba, by som nekráčala touto cestou.
+
+A ak svet niekedy upadne do temnoty, kde jediný sveteľný lúč nedopadne na túto zem, Keď sa vytratí aj posledné meno z tejto pôdy,
+keď nebude na koho spomínať. Ja tam budem, a budem ťa milovať...
+V každom vesmíre a v každej dimenzii.
+Navždy tvoja,
+Valxina
+
+PS. Prikladám aj malý darček.
+  </div>
+
+  <!-- CSS ROSE OBJECT -->
+  <img class="rose-img" src="rose.png">
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+
+    <div class="bloom">
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+      <div class="petal p5"></div>
+    </div>
+  </div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+    <div class="petal p5"></div>
+    <div class="petal p6"></div>
+    <div class="center"></div>
+  </div>
+</div>
+
+<div class="hint">click letter → click seal</div>
+
+<script>
+const letter = document.getElementById("letter");
+const seal = document.getElementById("seal");
+const paper = document.getElementById("paper");
+let flipped=false;
+
+letter.addEventListener("click",()=>{
+  if(!flipped){
+    letter.classList.add("flipped");
+    flipped=true;
+  }
+});
+
+seal.addEventListener("click",(e)=>{
+  e.stopPropagation();
+  seal.classList.add("break");
+  setTimeout(()=>{
+    letter.style.display="none";
+    paper.classList.add("open");
+  },600);
+});
+</script>
+
+</body>
+</html>
